@@ -1,0 +1,54 @@
+[
+  {
+    "id": "wl-sample-001",
+    "name": "Nightly Analytics Batch",
+    "cpu_required": 8,
+    "ram_required": 16,
+    "storage_required": 500,
+    "network_required": 0.5,
+    "runtime_estimate": 3.0,
+    "priority": 4,
+    "sla_level": "Medium",
+    "workload_type": "Batch",
+    "deadline": null
+  },
+  {
+    "id": "wl-sample-002",
+    "name": "Real-Time Fraud Detection",
+    "cpu_required": 4,
+    "ram_required": 8,
+    "storage_required": 50,
+    "network_required": 1.0,
+    "runtime_estimate": 0.25,
+    "priority": 10,
+    "sla_level": "Critical",
+    "workload_type": "Interactive",
+    "deadline": null
+  },
+  {
+    "id": "wl-sample-003",
+    "name": "Log Archival",
+    "cpu_required": 2,
+    "ram_required": 4,
+    "storage_required": 2000,
+    "network_required": 0.1,
+    "runtime_estimate": 8.0,
+    "priority": 1,
+    "sla_level": "Low",
+    "workload_type": "Batch",
+    "deadline": null
+  },
+  {
+    "id": "wl-sample-004",
+    "name": "ML Training Job",
+    "cpu_required": 16,
+    "ram_required": 32,
+    "storage_required": 1000,
+    "network_required": 2.0,
+    "runtime_estimate": 6.0,
+    "priority": 7,
+    "sla_level": "High",
+    "workload_type": "Batch",
+    "deadline": null
+  }
+]

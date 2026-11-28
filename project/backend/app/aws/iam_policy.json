@@ -1,0 +1,60 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "GreenCloudEC2ReadOnlyInventory",
+      "Effect": "Allow",
+      "Action": [
+        "ec2:DescribeInstances",
+        "ec2:DescribeInstanceStatus",
+        "ec2:DescribeInstanceTypes",
+        "ec2:DescribeRegions"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "GreenCloudCloudWatchMetricsReadOnly",
+      "Effect": "Allow",
+      "Action": [
+        "cloudwatch:GetMetricData",
+        "cloudwatch:GetMetricStatistics",
+        "cloudwatch:ListMetrics"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "GreenCloudCostExplorerReadOnly",
+      "Effect": "Allow",
+      "Action": [
+        "ce:GetCostAndUsage",
+        "ce:GetDimensionValues",
+        "ce:GetCostForecast"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "GreenCloudSustainabilityCarbonReadOnly",
+      "Effect": "Allow",
+      "Action": [
+        "sustainability:GetEstimatedCarbonEmissions"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "GreenCloudSSMWorkloadExecutionZeroTrust",
+      "Effect": "Allow",
+      "Action": [
+        "ssm:SendCommand",
+        "ssm:GetCommandInvocation",
+        "ssm:ListCommands",
+        "ssm:ListCommandInvocations"
+      ],
+      "Resource": [
+        "arn:aws:ec2:ap-south-2:*:instance/i-07cd48c11a85f8c78",
+        "arn:aws:ec2:ap-south-1:*:instance/i-01f1e67c6e1719f60",
+        "arn:aws:ec2:eu-central-1:*:instance/i-05d29a9481e8a30c4",
+        "arn:aws:ssm:*:*:document/AWS-RunShellScript"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+.Python
+env/
+venv/
+.venv/
+ENV/
+*.env
+.env.local
+.env.production
+
+# Node / Next.js
+node_modules/
+.next/
+out/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# AWS Credentials (NEVER commit)
+.aws/
+aws_credentials*
+*.pem
+*.key
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs
+*.log
+logs/
+
+# Scratch / temp files (AI-generated helper scripts)
+scratch/
+
+# Build artifacts
+*.pyc
+*.whl
+
+# Large zip archives (exceed GitHub 100MB limit)
+*.zip
+*.tar.gz
+*.rar
+
+# Node modules (always install locally)
+node_modules/
+**/node_modules/
