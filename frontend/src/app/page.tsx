@@ -127,6 +127,13 @@ const IconCompare = ({ className = "" }: { className?: string }) => (
 export default function UnifiedDashboard() {
 
   const [activePage, setActivePage] = useState('overview');
+  const [isMobile, setIsMobile] = useState(false);
+  useEffect(() => {
+    const checkMobile = () => setIsMobile(window.innerWidth < 768);
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+    return () => window.removeEventListener('resize', checkMobile);
+  }, []);
 
   const [workloads, setWorkloads] = useState<any[]>([]);
   const [totalWorkloadsCount, setTotalWorkloadsCount] = useState<number>(0);
@@ -1041,9 +1048,10 @@ export default function UnifiedDashboard() {
 
     <div className="flex h-screen w-screen overflow-hidden bg-gray-50 text-gray-900 font-sans">
 
-      {/* Sidebar Navigation — hidden on mobile, visible md+ */}
+      {/* Sidebar Navigation — hidden on mobile via JS, visible on desktop */}
 
-      <aside className="hidden md:flex w-64 shrink-0 bg-white border-r flex-col shadow-sm">
+      {!isMobile && (
+      <aside className="w-64 shrink-0 bg-white border-r flex flex-col shadow-sm" style={{minWidth:'256px',maxWidth:'256px'}}>
 
         <div className="p-6 border-b flex items-center gap-3">
 
@@ -1127,8 +1135,7 @@ export default function UnifiedDashboard() {
         </div>
 
       </aside>
-
-
+      )}
 
       {/* Main Content Area */}
 
@@ -5184,8 +5191,9 @@ export default function UnifiedDashboard() {
 
       </main>
 
-      {/* ── Mobile Bottom Tab Bar (visible only on small screens) ── */}
-      <nav className="flex md:hidden fixed bottom-0 left-0 right-0 z-50 bg-white border-t border-gray-200 shadow-lg">
+      {/* ── Mobile Bottom Tab Bar (visible only on mobile via JS) ── */}
+      {isMobile && (
+      <nav className="flex fixed bottom-0 left-0 right-0 z-50 bg-white border-t border-gray-200 shadow-lg">
         <ul className="flex items-center justify-around h-16 px-1">
           {menu.slice(0, 5).map((m) => (
             <li key={m.id} className="flex-1">
@@ -5217,6 +5225,7 @@ export default function UnifiedDashboard() {
           )}
         </ul>
       </nav>
+      )}
 
     </div>
 

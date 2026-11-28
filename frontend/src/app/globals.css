@@ -41,3 +41,24 @@ html {
 .table-scroll table {
   min-width: 480px;
 }
+
+/* ── Mobile layout failsafe ── */
+/* Force sidebar hidden on small screens regardless of Tailwind JIT */
+@media (max-width: 767px) {
+  aside {
+    display: none !important;
+  }
+  /* Ensure main content is always full-width on mobile */
+  main {
+    width: 100% !important;
+    min-width: 0 !important;
+    padding-bottom: 72px !important;
+  }
+}
+
+/* ── Desktop: ensure bottom tab bar hidden ── */
+@media (min-width: 768px) {
+  nav[data-mobile-tabs] {
+    display: none !important;
+  }
+}
