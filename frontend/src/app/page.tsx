@@ -1039,13 +1039,11 @@ export default function UnifiedDashboard() {
 
   return (
 
-    <div className="flex h-screen bg-gray-50 text-gray-900 font-sans">
+    <div className="flex h-screen bg-gray-50 text-gray-900 font-sans overflow-hidden">
 
-      
+      {/* Sidebar Navigation — hidden on mobile, visible md+ */}
 
-      {/* Sidebar Navigation */}
-
-      <aside className="w-64 bg-white border-r flex flex-col shadow-sm">
+      <aside className="sidebar-desktop w-64 bg-white border-r flex-col shadow-sm">
 
         <div className="p-6 border-b flex items-center gap-3">
 
@@ -1134,7 +1132,7 @@ export default function UnifiedDashboard() {
 
       {/* Main Content Area */}
 
-      <main className="flex-1 overflow-y-auto p-8">
+      <main className="main-content flex-1 overflow-y-auto p-4 md:p-8">
 
         
 
@@ -1142,11 +1140,11 @@ export default function UnifiedDashboard() {
 
         {activePage === 'overview' && (
 
-          <div className="space-y-6 max-w-6xl">
+          <div className="space-y-4 md:space-y-6 max-w-6xl">
 
             <div className="border-b border-gray-200/70 pb-3">
-              <h2 className="text-2xl font-bold text-gray-900">System Overview</h2>
-              <p className="text-sm text-gray-500 mt-1">Live Multi-Region AWS Fleet &amp; Resource Telemetry</p>
+              <h2 className="text-xl md:text-2xl font-bold text-gray-900">System Overview</h2>
+              <p className="text-xs md:text-sm text-gray-500 mt-1">Live Multi-Region AWS Fleet &amp; Resource Telemetry</p>
             </div>
 
             {/* Live Fleet Health & Usable Regional Space Bar */}
@@ -1477,7 +1475,7 @@ export default function UnifiedDashboard() {
 
             {/* Core Metrics Cards */}
 
-            <div className="grid grid-cols-4 gap-4">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
 
               <div className="bg-white p-6 rounded-xl border shadow-sm">
 
@@ -1553,7 +1551,7 @@ export default function UnifiedDashboard() {
 
             {/* Live Operational AWS Telemetry Cards */}
 
-            <div className="grid grid-cols-4 gap-4">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
 
               <div className="bg-white p-5 rounded-xl border shadow-sm">
 
@@ -1976,7 +1974,7 @@ export default function UnifiedDashboard() {
 
             {/* Optimization & SLA Summary */}
 
-            <div className="grid grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
 
               <div className="bg-white p-6 rounded-xl border shadow-sm">
 
@@ -2067,7 +2065,7 @@ export default function UnifiedDashboard() {
         
         {/* DEDICATED PAGE: CAPACITY & SAFE LIMITS (PHASE 4) */}
         {activePage === 'capacity' && (
-          <div className="space-y-6 max-w-6xl">
+          <div className="space-y-4 md:space-y-6 max-w-6xl">
             {/* Page Header */}
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-gray-200/80 pb-3">
               <div>
@@ -2187,7 +2185,7 @@ export default function UnifiedDashboard() {
                 </div>
               </div>
 
-              <div className="overflow-x-auto">
+              <div className="overflow-x-auto table-scroll">
                 <table className="w-full text-xs text-left">
                   <thead className="bg-gray-50 border-b text-gray-500 uppercase tracking-wider text-[10px]">
                     <tr>
@@ -2471,7 +2469,7 @@ export default function UnifiedDashboard() {
 
         {/* PAGE 2: WORKLOADS */}
         {activePage === 'workloads' && (
-          <div className="space-y-6 max-w-6xl">
+          <div className="space-y-4 md:space-y-6 max-w-6xl">
             <div className="flex justify-between items-center">
               <div>
                 <h2 className="text-2xl font-bold">Workload Orchestration & Multi-Region Fleet</h2>
@@ -2925,7 +2923,7 @@ export default function UnifiedDashboard() {
                         </span>
                         <span className="text-[10px] text-gray-400 font-mono">Ranked by Composite Score</span>
                       </div>
-                      <div className="overflow-x-auto">
+                      <div className="overflow-x-auto table-scroll">
                         <table className="w-full text-xs text-left">
                           <thead className="text-[10px] uppercase font-bold text-gray-400 border-b">
                             <tr>
@@ -3176,7 +3174,7 @@ export default function UnifiedDashboard() {
           const totalPower = rawPower.toFixed(2);
 
           return (
-            <div className="space-y-6 max-w-6xl">
+            <div className="space-y-4 md:space-y-6 max-w-6xl">
               <div className="border-b border-gray-100 pb-3 flex justify-between items-center">
                 <div>
                   <h2 className="text-2xl font-bold text-gray-900">Fleet Hardware Inventory</h2>
@@ -3422,7 +3420,7 @@ export default function UnifiedDashboard() {
               </div>
 
               {/* Fleet Summary Stats */}
-              <div className="grid grid-cols-4 gap-4">
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                 <div className="bg-white p-4 rounded-xl border shadow-sm">
                   <p className="text-xs font-bold text-gray-500 uppercase tracking-wider">Compute Capacity</p>
                   <p className="text-2xl font-bold mt-1 text-gray-800">
@@ -3865,7 +3863,7 @@ export default function UnifiedDashboard() {
                   </span>
                 </div>
 
-                <div className="overflow-x-auto">
+                <div className="overflow-x-auto table-scroll">
                   <table className="w-full text-sm text-left">
                     <thead className="bg-gray-50 border-b border-gray-200">
                       <tr>
@@ -4305,7 +4303,7 @@ export default function UnifiedDashboard() {
                     </div>
 
                     {/* 3 Clean Stat Boxes */}
-                    <div className="grid grid-cols-3 gap-2 text-center">
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-center">
                       <div className="p-2.5 bg-gray-50 rounded-lg border border-gray-100">
                         <p className="text-[10px] text-gray-500 uppercase font-medium">Fleet Spend</p>
                         <p className="text-base font-bold font-mono text-gray-900 mt-0.5">
@@ -4379,7 +4377,7 @@ export default function UnifiedDashboard() {
 
 
 
-            <div className="grid grid-cols-4 gap-4 mb-6">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
               <div className="bg-gray-900 text-white p-5 rounded-xl border shadow-sm flex flex-col justify-between">
                 <div>
                   <p className="text-gray-400 text-xs font-bold uppercase tracking-wider mb-1">Frankfurt Abatement</p>
@@ -4419,7 +4417,7 @@ export default function UnifiedDashboard() {
 
 
 
-            <div className="grid grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
 
               <div className="bg-white p-6 rounded-xl border shadow-sm">
 
@@ -4574,7 +4572,7 @@ export default function UnifiedDashboard() {
 
               <div className="space-y-6">
 
-                <div className="grid grid-cols-2 gap-6">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
 
                   {/* Left Chart */}
 
@@ -4676,7 +4674,7 @@ export default function UnifiedDashboard() {
 
                 {/* Automation Insights & Raw Data */}
 
-                <div className="grid grid-cols-3 gap-6">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
 
                   <div className="bg-gray-900 text-gray-300 p-6 rounded-xl shadow-lg border border-gray-800 flex flex-col">
 
@@ -4790,7 +4788,7 @@ export default function UnifiedDashboard() {
 
         {activePage === 'comparison' && (
 
-          <div className="space-y-6 max-w-6xl">
+          <div className="space-y-4 md:space-y-6 max-w-6xl">
 
             <h2 className="text-2xl font-bold">Algorithm Baseline Comparisons</h2>
 
@@ -4810,7 +4808,7 @@ export default function UnifiedDashboard() {
 
                 
 
-                <div className="grid grid-cols-3 gap-6">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
 
                   {/* Cost Chart */}
 
@@ -5186,8 +5184,43 @@ export default function UnifiedDashboard() {
 
       </main>
 
+      {/* ── Mobile Bottom Tab Bar (visible only on small screens) ── */}
+      <nav className="mobile-tabbar fixed bottom-0 left-0 right-0 z-50 bg-white border-t border-gray-200 shadow-lg">
+        <ul className="flex items-center justify-around h-16 px-1">
+          {menu.slice(0, 5).map((m) => (
+            <li key={m.id} className="flex-1">
+              <button
+                onClick={() => setActivePage(m.id)}
+                className={`w-full flex flex-col items-center justify-center gap-0.5 py-1 text-[10px] font-medium transition-colors ${
+                  activePage === m.id ? 'text-green-700' : 'text-gray-500'
+                }`}
+              >
+                <span className={`w-6 h-6 flex items-center justify-center rounded-lg transition-colors ${
+                  activePage === m.id ? 'bg-green-50' : ''
+                }`}>{m.icon}</span>
+                <span className="truncate max-w-[52px] leading-tight">{m.label.split(' ')[0]}</span>
+              </button>
+            </li>
+          ))}
+          {menu.length > 5 && (
+            <li className="flex-1">
+              <button
+                onClick={() => setActivePage(menu[5]?.id)}
+                className={`w-full flex flex-col items-center justify-center gap-0.5 py-1 text-[10px] font-medium transition-colors ${
+                  menu.slice(5).some(m => m.id === activePage) ? 'text-green-700' : 'text-gray-500'
+                }`}
+              >
+                <span className="w-6 h-6 flex items-center justify-center">⋯</span>
+                <span>More</span>
+              </button>
+            </li>
+          )}
+        </ul>
+      </nav>
+
     </div>
 
   );
 
 }
+
