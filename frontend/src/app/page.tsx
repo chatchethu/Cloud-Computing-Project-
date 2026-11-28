@@ -1039,11 +1039,11 @@ export default function UnifiedDashboard() {
 
   return (
 
-    <div className="flex h-screen bg-gray-50 text-gray-900 font-sans overflow-hidden">
+    <div className="flex h-screen w-screen overflow-hidden bg-gray-50 text-gray-900 font-sans">
 
       {/* Sidebar Navigation — hidden on mobile, visible md+ */}
 
-      <aside className="sidebar-desktop w-64 bg-white border-r flex-col shadow-sm">
+      <aside className="hidden md:flex w-64 shrink-0 bg-white border-r flex-col shadow-sm">
 
         <div className="p-6 border-b flex items-center gap-3">
 
@@ -1132,7 +1132,7 @@ export default function UnifiedDashboard() {
 
       {/* Main Content Area */}
 
-      <main className="main-content flex-1 overflow-y-auto p-4 md:p-8">
+      <main className="flex-1 min-w-0 overflow-y-auto p-4 md:p-8 pb-20 md:pb-8">
 
         
 
@@ -5185,7 +5185,7 @@ export default function UnifiedDashboard() {
       </main>
 
       {/* ── Mobile Bottom Tab Bar (visible only on small screens) ── */}
-      <nav className="mobile-tabbar fixed bottom-0 left-0 right-0 z-50 bg-white border-t border-gray-200 shadow-lg">
+      <nav className="flex md:hidden fixed bottom-0 left-0 right-0 z-50 bg-white border-t border-gray-200 shadow-lg">
         <ul className="flex items-center justify-around h-16 px-1">
           {menu.slice(0, 5).map((m) => (
             <li key={m.id} className="flex-1">
